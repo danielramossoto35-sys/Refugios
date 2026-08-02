@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residencia de Refugios Guatemala | Patronato de Protección Animal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-wood: #1a0f0a;
+            --mahogany: #2c1609;
+            --cream: #fdfbf7;
+            --accent-red: #721c24;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-wood);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #0d0705 0%, var(--mahogany) 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #d1c7bd;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        /* NAVEGACIÓN Y MENÚ */
+        nav {
+            background-color: rgba(10, 5, 3, 0.98);
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        nav button {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid transparent;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* SECCIONES SPA */
+        .section-page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+            flex: 1;
+        }
+
+        .section-page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* HERO INICIO */
+        .hero {
+            background: linear-gradient(rgba(26, 15, 10, 0.8), rgba(26, 15, 10, 0.95)), 
+                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80') center/cover;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-family: 'Playfair Display', serif;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0d7cd;
+        }
+
+        /* TARJETAS Y GRIDS */
+        .mansion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--mahogany);
+            border: 1px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            padding: 1.5rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--gold);
+            margin-top: 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            color: #e0d7cd;
+            font-size: 0.95rem;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-wood);
+            padding: 10px 18px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .ref-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .ref-link:hover {
+            text-decoration: underline;
+        }
+
+        /* TABLAS Y CAJAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--mahogany);
+            border: 1px solid var(--gold);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        th {
+            background: #0d0705;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+        }
+
+        .ref-box {
+            background: var(--mahogany);
+            border-left: 4px solid var(--gold);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .ref-box a {
+            color: var(--gold);
+        }
+
+        /* INTERACTIVO: EL GATO Y EL PRESUPUESTO */
+        .interactive-box {
+            background: var(--mahogany);
+            border: 2px solid var(--gold);
+            padding: 2rem;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+
+        .track-container {
+            position: relative;
+            background: #110804;
+            border: 2px solid var(--gold);
+            height: 110px;
+            margin: 2.5rem 0;
+            border-radius: 55px;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-red) 0%, var(--gold) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .cat-runner {
+            position: absolute;
+            top: 20px;
+            left: 0%;
+            font-size: 45px;
+            transform: translateX(-50%);
+            transition: left 0.3s ease;
+            user-select: none;
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 20px;
+            top: 25px;
+            font-size: 40px;
+        }
+
+        #mission-message {
+            display: none;
+            background: var(--gold);
+            color: var(--dark-wood);
+            padding: 1.2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 2rem;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0a0503;
+            border-top: 2px solid var(--gold);
+            text-align: center;
+            padding: 2rem;
+            color: #8a7e72;
+            font-family: 'Playfair Display', serif;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">Patronato Real de Rescates</div>
+        <h1>Refugios Señoriales Guatemala</h1>
+        <p>"Dignidad, cobijo y un legado de amor para los animales de nuestra nación"</p>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <button class="nav-btn active" onclick="showSection('inicio', this)">Inicio</button>
+        <button class="nav-btn" onclick="showSection('especies', this)">Huéspedes</button>
+        <button class="nav-btn" onclick="showSection('presupuesto', this)">Presupuestos</button>
+        <button class="nav-btn" onclick="showSection('referentes', this)">Referentes Mundiales</button>
+        <button class="nav-btn" onclick="showSection('empleos', this)">Bolsa de Empleo</button>
+        <button class="nav-btn" onclick="showSection('sedes', this)">Sedes Guatemala</button>
+        <button class="nav-btn" onclick="showSection('meta-gato', this)">Meta Interactiva 🐱</button>
+    </nav>
+
+    <!-- 1. PÁGINA PRINCIPAL / INICIO -->
+    <section id="inicio" class="section-page active-page">
+        <div class="hero">
+            <h2>Un Santuario Colonial para Quienes No Tienen Voz</h2>
+            <p>Inspirado en la visión de las grandes residencias altruistas, este proyecto busca erigir infraestructura duradera, humana y autosostenible para los perros y gatos en situación de calle en Guatemala.</p>
+            <button class="btn-gold" onclick="showSectionByName('meta-gato')">Ver Avance de Fondos</button>
+        </div>
+
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold); margin-bottom: 2rem; font-size: 1.8rem;">Los Salones de Nuestra Propuesta</h2>
+            
+            <div class="mansion-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" alt="Perros en santuario">
+                    <h3>01. Especies y Atenciones</h3>
+                    <p>Clasificación detallada de los perros y gatos mestizos que recibirán tratamiento médico, espacio para correr y adopción digna.</p>
+                    <button class="btn-gold" onclick="showSectionByName('especies')">Explorar Salón</button>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" alt="Finanzas">
+                    <h3>02. Presupuestos Generales</h3>
+                    <p>Transparencia absoluta. Desglose detallado de materiales, terrenos y sostenimiento de servicios veterinarios de primer nivel.</p>
+                    <button class="btn-gold" onclick="showSectionByName('presupuesto')">Ver Cuentas</button>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Modelos">
+                    <h3>03. Referentes Mundiales</h3>
+                    <p>Analizamos las mejores prácticas de refugios en Suiza, Alemania y EE. UU. adaptadas a la geografía de Guatemala.</p>
+                    <button class="btn-gold" onclick="showSectionByName('referentes')">Ver Modelos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SUBPÁGINA: ESPECIES / HUÉSPEDES -->
+    <section id="especies" class="section-page">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold);">Galería de Caninos y Felinos</h2>
+            <div class="mansion-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="Perro Mestizo">
+                    <h3>Perro Mestizo / "Aguacatero"</h3>
+                    <p>Nuestra prioridad principal. Se diseñarán patios comunitarios de ejercicio y zonas de aclimatación adaptadas a su gran resistencia.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=street%20dog%20rescue" target="_blank" class="ref-link">🔗 Ver referencias en Pinterest</a>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Gato Doméstico">
+                    <h3>Felinos de Diversas Razas</h3>
+                    <p>Módulos verticales aislados del ruido de los canes, equipados con rascadores de madera noble, terrazas enmalladas y áreas de sol.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=cat%20sanctuary%20design" target="_blank" class="ref-link">🔗 Ver Catteries en Pinterest</a>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="Casos Especiales">
+                    <h3>Casos Senior y Discapacidad</h3>
+                    <p>Habitaciones térmicas de la mansión con rampas de madera de conacaste, piscinas de hidroterapia y atención veterinaria 24/7.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=special%20needs%20dog%20sanctuary" target="_blank" class="ref-link">🔗 Cuidados Especiales en Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SUBPÁGINA: PRESUPUESTOS -->
+    <section id="presupuesto" class="section-page">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold);">Presupuesto Estructural y Operativo</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Renglón</th>
+                        <th>Descripción</th>
+                        <th>Costo Estimado (GTQ)</th>
+                        <th>Costo Estimado (USD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Adquisición de Terreno</td>
+                        <td>2 Manzanas en Antigua Guatemala / Chimaltenango</td>
+                        <td>Q 1,500,000</td>
+                        <td>$ 193,000</td>
+                    </tr>
+                    <tr>
+                        <td>Construcción Estilo Villa</td>
+                        <td>Caniles de mampostería, área médica y área administrativa</td>
+                        <td>Q 2,200,000</td>
+                        <td>$ 283,000</td>
+                    </tr>
+                    <tr>
+                        <td>Equipamiento Quirúrgico</td>
+                        <td>Rayos X, quirófanos, autoclave y área de cuarentena</td>
+                        <td>Q 650,000</td>
+                        <td>$ 83,600</td>
+                    </tr>
+                    <tr>
+                        <td>Fondo Operativo (1er Año)</td>
+                        <td>Alimento, planilla de veterinarios y servicios públicos</td>
+                        <td>Q 900,000</td>
+                        <td>$ 115,700</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="ref-box">
+                <h3 style="color: var(--gold); margin-top:0;">Referencias de Modelos Financieros Internacionales:</h3>
+                <p>Consulta desgloses reales de costos de santuarios internacionales en Pinterest y portales globales:</p>
+                <ul>
+                    <li><a href="https://www.pinterest.com/search/pins/?q=animal%20shelter%20budget%20infographic" target="_blank">Infografías de Presupuestos de Refugios (Pinterest)</a></li>
+                    <li><a href="https://www.aspcapro.org/" target="_blank">Guías Financieras de ASPCA Professional</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SUBPÁGINA: REFERENTES MUNDIALES -->
+    <section id="referentes" class="section-page">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold);">Arquitectura y Modelos del Mundo</h2>
+            <div class="mansion-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80" alt="Refugio Moderno">
+                    <h3>Tierheim Berlín (Alemania)</h3>
+                    <p>Considerado el refugio más grande y moderno de Europa. Diseñado con pabellones circulares que reducen el estrés acústico de los animales.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=Tierheim%20Berlin%20architecture" target="_blank" class="ref-link">📌 Ver planos en Pinterest</a>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80" alt="Santuario Felino">
+                    <h3>Best Friends Animal Sanctuary (Utah, EE.UU.)</h3>
+                    <p>Un modelo tipo villa en medio de la naturaleza que prioriza la rehabilitación física y emocional antes de la adopción.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=Best%20Friends%20Animal%20Society" target="_blank" class="ref-link">📌 Concepto visual en Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SUBPÁGINA: BOLSA DE EMPLEO -->
+    <section id="empleos" class="section-page">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold);">Oportunidades Laborales y Voluntariado</h2>
+            <div class="mansion-grid">
+                <div class="card">
+                    <h3>Médico Veterinario Zootecnista</h3>
+                    <p><strong>Ubicación:</strong> Sede Antigua Guatemala</p>
+                    <p>Encargado del área de cirugías, esterilizaciones continuas y emergencias. Incluye vivienda dentro del complejo administrativo.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=veterinary%20clinic%20design" target="_blank" class="ref-link">🔗 Ver diseño de clínica en Pinterest</a>
+                </div>
+                <div class="card">
+                    <h3>Cuidador y Entrenador Canino</h3>
+                    <p><strong>Ubicación:</strong> Sede Guatemala Capital</p>
+                    <p>Encargado del bienestar diario, rutinas de ejercicio, socialización y modificación de conducta para facilitar la adopción.</p>
+                    <a href="https://www.pinterest.com/search/pins/?q=dog%20enrichment%20shelter" target="_blank" class="ref-link">🔗 Ideas de enriquecimiento en Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SUBPÁGINA: SEDES GUATEMALA -->
+    <section id="sedes" class="section-page">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--gold);">Sedes Proyectadas en Guatemala</h2>
+            <div class="mansion-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=600&q=80" alt="Antigua Guatemala">
+                    <h3>Sede 1: Sacatepéquez</h3>
+                    <p>Enfoque en turismo responsable, centro de adopciones internacional y santuario especializado para felinos.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="Ciudad de Guatemala">
+                    <h3>Sede 2: Ciudad de Guatemala</h3>
+                    <p>Hospital veterinario público de alta complejidad y centro de rescate urbano de respuesta rápida.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Quetzaltenango">
+                    <h3>Sede 3: Quetzaltenango</h3>
+                    <p>Refugio con instalaciones térmicas especiales para contrarrestar las bajas temperaturas del occidente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SUBPÁGINA INTERACTIVA: EL GATO CORRIENDO POR EL PRESUPUESTO -->
+    <section id="meta-gato" class="section-page">
+        <div class="container">
+            <div class="interactive-box">
+                <h2>Meta Interactiva del Santuario</h2>
+                <p>Ayuda a nuestro huésped felino a recorrer el pasillo de la mansión hasta alcanzar la meta del presupuesto para la primera sede.</p>
+
+                <div style="font-size: 1.3rem; font-family: 'Playfair Display', serif; margin-top: 1rem;">
+                    Recaudado: <span id="current-amount" style="color:var(--gold); font-weight:bold;">Q 0</span> / Q 5,050,000
+                </div>
+
+                <div class="track-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                    <div class="cat-runner" id="cat">🐱</div>
+                    <div class="finish-line">🏰</div>
+                </div>
+
+                <div id="mission-message">
+                    🎉 ¡MISIÓN CUMPLIDA! EL REFUGIO ES UNA REALIDAD 🎉
+                </div>
+
+                <div class="controls">
+                    <button class="btn-gold" onclick="addBudget(250000)">Aporte Pequeño (+ Q 250,000)</button>
+                    <button class="btn-gold" onclick="addBudget(1000000)">Aporte de Filántropo (+ Q 1,000,000)</button>
+                    <button class="btn-gold" onclick="resetBudget()" style="background:#721c24; color:#fff;">Reiniciar Simulación</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Propuesta Nacional de Refugios de Guatemala. Estética de Mansión Altruista.</p>
+    </footer>
+
+    <!-- LÓGICA DE NAVEGACIÓN SPA Y GATO INTERACTIVO -->
+    <script>
+        // Funcionalidad del Menú Desplegable SPA
+        function showSection(sectionId, btnElement) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section-page');
+            sections.forEach(sec => sec.classList.remove('active-page'));
+
+            // Desactivar botones del menú
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active-page');
+
+            // Activar botón pulsado
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+
+        function showSectionByName(sectionId) {
+            const btn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(sectionId));
+            showSection(sectionId, btn);
+        }
+
+        // Funcionalidad de la Barra Interactiva del Gato
+        const targetBudget = 5050000;
+        let currentBudget = 0;
+
+        function addBudget(amount) {
+            currentBudget += amount;
+            if (currentBudget > targetBudget) {
+                currentBudget = targetBudget;
+            }
+            updateUI();
+        }
+
+        function resetBudget() {
+            currentBudget = 0;
+            document.getElementById('mission-message').style.display = 'none';
+            updateUI();
+        }
+
+        function updateUI() {
+            const percentage = (currentBudget / targetBudget) * 100;
+
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            
+            // Limitamos la posición para que toque la mansión al final sin salirse
+            const catPos = Math.min(percentage, 88);
+            document.getElementById('cat').style.left = catPos + '%';
+
+            document.getElementById('current-amount').innerText = 'Q ' + currentBudget.toLocaleString('es-GT');
+
+            if (currentBudget >= targetBudget) {
+                document.getElementById('cat').innerText = '😻';
+                document.getElementById('mission-message').style.display = 'block';
+            } else {
+                document.getElementById('cat').innerText = '🐱';
+            }
+        }
+    </script>
+</body>
+</html>
